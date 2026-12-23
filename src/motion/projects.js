@@ -1,7 +1,7 @@
 // Proje sahneleri: her görsel kendi işiyle bir kez gelir; pazaryeri sahnesinde siparişler
 // akmayı sürdürür.
 import { $, $$, animate, clamp, lerp, onceInView } from "./dom";
-import { addContinuous, isPaused, onFrame } from "./loop";
+import { addContinuous, continuousClock, onFrame } from "./loop";
 
 const NS = "http://www.w3.org/2000/svg";
 const PARTS_DELAY_MS = 600; // sahne başladıktan sonra proje teknolojileri oturur
@@ -87,10 +87,13 @@ function startFlow(scope, shot) {
     return [0, 0.5].map((o) => ({ points, o: o + i * 0.17, node: svgNode("circle", { r: 7, fill: i === 3 ? "#e0a06a" : "#7ff0e6", opacity: 0 }, layer) }));
   });
   let clock = 0; // durunca ve ekran dışında ilerlemez: kaldığı yerden sürer
+  const advance = continuousClock();
   const stop = onFrame((now, dt) => {
     const r = shot.getBoundingClientRect();
-    if (isPaused() || r.bottom <= 0 || r.top >= window.innerHeight) return;
-    clock += dt;
+    if (r.bottom <= 0 || r.top >= window.innerHeight) return;
+    const step = advance(dt);
+    if (!step) return;
+    clock += step;
     dots.forEach(({ points, o, node }) => {
       const u = (clock * 0.24 + o) % 1;
       const k = Math.floor(u * 48);

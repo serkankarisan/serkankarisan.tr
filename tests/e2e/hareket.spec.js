@@ -695,6 +695,34 @@ test("durdurma düğmesi sipariş akışını durdurur; fareyle basılınca hare
   await expect(page.locator(".motion-toggle")).toBeHidden();
 });
 
+test("telefonda durdurma düğmesi yok: kütle ve sipariş akışı 5 sn dolmadan kendiliğinden durur", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const kutle = () => page.locator(".blob-narrow").getAttribute("d");
+  const ilk = await kutle();
+  await expect.poll(kutle).not.toBe(ilk);
+  const basladi = Date.now();
+  await expect(page.locator(".motion-toggle")).toBeHidden();
+  const durana = async (oku) => {
+    for (let once = await oku(); ; ) {
+      await page.waitForTimeout(400);
+      const simdi = await oku();
+      if (simdi === once) return Date.now() - basladi;
+      once = simdi;
+    }
+  };
+  expect(await durana(kutle)).toBeLessThan(6000); // ölçüm aralığı ve yavaş makine payı
+  await akisiAc(page);
+  await expect(page.locator(".motion-toggle")).toBeHidden();
+  const akan = await noktalar(page);
+  await page.waitForTimeout(400);
+  expect(await noktalar(page)).not.toBe(akan);
+  await page.waitForTimeout(5000);
+  const duran = await noktalar(page);
+  await page.waitForTimeout(700);
+  expect(await noktalar(page)).toBe(duran);
+});
+
 const gitDurumu = (page) =>
   page.evaluate(() => ({
     kirpma: parseFloat(document.querySelector(".git clipPath rect").getAttribute("height")),

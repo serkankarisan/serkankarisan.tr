@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createScope, onceInView } from "../motion/dom";
-import { addContinuous, isPaused, onFrame } from "../motion/loop";
+import { addContinuous, continuousClock, onFrame } from "../motion/loop";
 import { useMotionAllowed } from "../motion/useMotion";
 import Highlighted from "./Highlighted";
 import Scene from "./Scene";
@@ -56,10 +56,13 @@ export default function About({ section, about }) {
     const circles = node.querySelectorAll(".cizgi circle");
     const lines = [...node.querySelectorAll(".cizgi path")].map((path, i) => ({ path, length: path.getTotalLength(), circle: circles[i] }));
     let clock = 0;
+    const advance = continuousClock();
     const stop = onFrame((now, dt) => {
       const r = node.getBoundingClientRect();
-      if (isPaused() || r.bottom <= 0 || r.top >= window.innerHeight) return;
-      clock += dt;
+      if (r.bottom <= 0 || r.top >= window.innerHeight) return;
+      const step = advance(dt);
+      if (!step) return;
+      clock += step;
       lines.forEach(({ path, length, circle }, i) => {
         const u = (clock * 0.42 + i * 0.25) % 1;
         const point = path.getPointAtLength(length * (i < 2 ? u : 1 - u));

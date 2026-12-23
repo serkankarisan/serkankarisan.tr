@@ -63,6 +63,21 @@ export function setPaused(value) {
   document.documentElement.toggleAttribute("data-paused", value); // CSS animasyonları
 }
 
+// Sürekli hareketin saati: her karede ilerlenecek süreyi (sn) verir, durdurulmuşken 0.
+// Telefonda (< 900 px) düğme yoktur: hareket 5 sn dolmadan yavaşlayıp kendiliğinden durur.
+const NARROW_LIMIT_S = 4.6;
+const SLOWDOWN_S = 1.4;
+
+export function continuousClock() {
+  let played = 0;
+  return (dt) => {
+    if (paused) return 0;
+    if (window.innerWidth >= 900) return dt;
+    played += dt;
+    return dt * Math.max(0, Math.min(1, (NARROW_LIMIT_S - played) / SLOWDOWN_S));
+  };
+}
+
 export function addContinuous(element) {
   areas.add(element);
   watchers.forEach((watch) => watch(areas));

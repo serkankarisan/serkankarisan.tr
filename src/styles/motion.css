@@ -146,6 +146,12 @@ h2 > span {
 html[data-menu-open] .motion-toggle {
   visibility: hidden;
 }
+/* Telefonda düğme yok: sürekli hareket 5 sn dolmadan kendiliğinden durur (motion/loop.js) */
+@media (max-width: 899px) {
+  .motion-toggle {
+    display: none;
+  }
+}
 
 /* "Aşağı kaydır" simgesi */
 .scroll-cue i::after {

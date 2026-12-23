@@ -1,7 +1,7 @@
 // Giriş: açılış, portre merceği ve kütlenin yavaş biçim değişimi.
 import { blobPath } from "../components/blob";
 import { caret, clamp, createScope, EASE, lerp } from "./dom";
-import { addContinuous, isPaused, onFrame } from "./loop";
+import { addContinuous, continuousClock, onFrame } from "./loop";
 
 const OPENING_LIMIT_MS = 6500; // en geç bu sürede biter
 // Portrenin arkasındaki süs kodu; karakterlerin parlaklığı fotoğraftan gelir.
@@ -238,10 +238,12 @@ export function startHero(scope) {
 
   const lens = { x: 0, y: 0, r: 0, css: "" };
   let clock = 0; // durdurulunca kütle olduğu biçimde kalır, sürünce oradan devam eder
+  const advance = continuousClock();
   const stop = onFrame((now, dt) => {
     if (window.scrollY >= window.innerHeight) return;
-    if (!isPaused()) {
-      clock += dt;
+    const step = advance(dt);
+    if (step) {
+      clock += step;
       const narrow = window.innerWidth < 900;
       blobs[narrow ? "narrow" : "wide"].setAttribute("d", blobPath(clock, narrow));
     }
