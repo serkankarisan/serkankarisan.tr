@@ -1,0 +1,27 @@
+/* Renk, yazı ve ölçü belirteçleri */
+:root {
+  color-scheme: dark;
+
+  --bg: #0c1418;
+  --panel: #11242a;
+  --panel-2: #17343b;
+  --nav-bg: #0b1216;
+  --fg: #eaf7f6;
+  --muted: #9fb5b9;
+  --mint: #7ff0e6;
+  --accent: #19c2c4;
+  --accent-ink: #04191b;
+  --copper: #e0a06a;
+  --soft: #1d434b;
+  --soft-ink: #eafffb;
+  --code-muted: #7f9aa0;
+  --up-bar: #078a8e;
+  --field-line: #55757c;
+  --dim: #6f868c;
+
+  --font-sans: "Geist", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --spring: cubic-bezier(0.3, 1.6, 0.5, 1);
+}

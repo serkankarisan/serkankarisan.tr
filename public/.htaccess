@@ -1,0 +1,41 @@
+# React Portfolio — cPanel yönlendirme dosyası (canlı sunucu LiteSpeed; Apache 2.4'te de aynı çalışır).
+# Derlemede dist/client/.htaccess olarak kopyalanır; dist/client/ içeriği sunucuya yüklenir.
+# Yalnız iki sunucunun da bildiği yönergeler: `FallbackResource` ve `<If>` kullanılmaz (LiteSpeed'de desteği belgelenmemiş).
+
+# scripts/serve-dist.mjs (npm run preview) RewriteRule satırlarını okuyup aynı kuralı uygular.
+RewriteEngine On
+
+# Eski altın hesaplayıcı adresi kalıcı olarak ana sayfaya yönlenir (301).
+RewriteRule ^gold-calculator/?$ / [R=301,L]
+
+# Eski parmak izli CV adresi (bugünkü yayında yer imi ya da bağlantı olabilir) sabit adrese yönlenir (301).
+RewriteRule ^assets/serkankarisan_full_stack_developer-[^/]+\.pdf$ /serkan-karisan-cv.pdf [R=301,L]
+
+# Proje detaylarının klasörü tek başına sayfa değildir: ana sayfaya yönlenir (301; klasör listesi de açılmaz).
+# Çizgisiz detay adresini (/projeler/<ad>) sunucu çizgiliye kendisi yönlendirir.
+RewriteRule ^projeler/?$ / [R=301,L]
+
+# Var olmayan dosya isteği (ör. /olmayan-yol) yedek sayfaya gider.
+# Yedek sayfa tarayıcıda yönlendiriciyi başlatır, oradan `/`'e yönlenir; durum 200.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ /__spa-fallback.html [L]
+
+# Metin dosyaları sıkıştırılarak gönderilir (cPanel'de çoğunlukla zaten açıktır).
+# scripts/serve-dist.mjs aynı türleri gzip ile sunar.
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json image/svg+xml
+</IfModule>
+
+<IfModule mod_headers.c>
+  # Parmak izli dosyalar (assets/ altındaki `ad-<8 karakter>.uzantı`; adı içeriğe göre değişir) uzun süre önbelleğe alınır.
+  <FilesMatch "-[A-Za-z0-9_-]{8}\.(js|css|svg|webp|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  # CV adı sabit olduğundan güncellenen dosya önbellekte eski sürümde takılmasın:
+  # tarayıcı her seferinde sunucuya doğrulatır (scripts/serve-dist.mjs aynı başlığı verir).
+  # Sayfalar da doğrulatılır: içerik güncellenince eski ziyaretçi eski sayfayı görmesin.
+  <FilesMatch "(\.html|^serkan-karisan-cv\.pdf)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>

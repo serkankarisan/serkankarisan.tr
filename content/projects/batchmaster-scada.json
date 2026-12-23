@@ -1,0 +1,82 @@
+{
+  "name": "Batchmaster SCADA",
+  "company": "GNC Proses",
+  "period": "Oca 2021 – Kas 2024",
+  "experience": "gnc-proses-otomasyon",
+  "text": "Beton santrallerinde kullanılan bu SCADA yazılımında operatör silo, bunker ve mikseri ekranda hareketli olarak görüyor. Üretimi butonlarla elle yönetebiliyor, sistem irsaliye çıktısı veriyor.",
+  "mine": "Haberleşme ve rapor tarafında da çalıştım.",
+  "highlights": [
+    "silo, bunker ve mikseri ekranda hareketli olarak"
+  ],
+  "tags": [
+    "Siemens S7",
+    "OPC DA",
+    "SQL Server"
+  ],
+  "scene": "silo",
+  "image": "projects/batchmaster-scada.webp",
+  "detail": {
+    "summary": "Beton santrallerinde kullanılan bu SCADA yazılımında operatör silo, bunker ve mikseri ekranda hareketli olarak görüyor, üretimi butonlarla elle yönetebiliyor.",
+    "route": {
+      "title": "Bir üretimin yolu",
+      "cargo": "beton",
+      "stops": [
+        {
+          "name": "Operatör yönetir",
+          "text": "Üretim ekrandaki butonlarla elle yönetilebilir."
+        },
+        {
+          "name": "PLC ile haberleşir",
+          "text": "Yazılım santraldeki PLC ile OPC DA ve Siemens S7 üzerinden haberleşir."
+        },
+        {
+          "name": "Ekranda izlenir",
+          "text": "Silo, bunker ve mikser hareketli olarak görünür."
+        },
+        {
+          "name": "İrsaliye çıkar",
+          "text": "Süreç kaydı SQL Server’da tutulur, sistem irsaliye çıktısı verir."
+        }
+      ]
+    },
+    "partsNote": "Arayüzünü HTML, CSS, JavaScript ve jQuery ile yaptık.",
+    "versions": [
+      {
+        "parts": [
+          {
+            "name": "Operatör ekranı",
+            "kind": "pencere",
+            "tech": "JavaScript ve jQuery",
+            "text": "Silo, bunker ve mikseri hareketli gösterir"
+          },
+          {
+            "name": "PLC haberleşmesi",
+            "kind": "servis",
+            "tech": "OPC DA ve Siemens S7",
+            "text": "Santraldeki PLC ile veri alışverişi"
+          },
+          {
+            "name": "Kayıt ve rapor",
+            "kind": "api",
+            "tech": "ASP.NET",
+            "text": "Süreç kayıtları, raporlar ve irsaliye çıktısı"
+          }
+        ]
+      }
+    ],
+    "storage": "SQL Server",
+    "share": "GNC Proses’te bu sistemi geliştiren ekipteydim. Haberleşme ve rapor tarafında da çalıştım.",
+    "tags": [
+      "SCADA",
+      "Siemens S7",
+      "OPC DA",
+      "ASP.NET",
+      "SQL Server",
+      "JavaScript",
+      "jQuery",
+      "HTML 5",
+      "CSS 3"
+    ]
+  },
+  "order": 3
+}

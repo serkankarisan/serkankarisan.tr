@@ -1,0 +1,266 @@
+/* Hareket. Hareket azaltmada ve JS kapalıyken buradaki öğelerin hiçbiri kurulmaz; sayfa hareketsiz tam halindedir. */
+
+/* Gizleme: ilk boyamada `data-motion="wait"` (root.jsx), kurulumdan sonra öğe başına `.pending` */
+html[data-motion="wait"] :is(main h2 > span, .about-lead, .about-more, .hero [data-value], .hero .actions),
+html[data-motion="wait"] :is(.parts .el, .project h3, .history > li:not(:focus-within), .code-message),
+html[data-motion="wait"] .project[data-scene] .shot :is(img, .art .koli, .art .terminal, .art .yol, .art .kaynak > g, .art .merkez),
+.pending {
+  opacity: 0;
+}
+/* Fotoğraf `opacity` ile gizlenmez, maskeyle açılır */
+html[data-motion="wait"] .portrait img {
+  -webkit-mask: linear-gradient(transparent, transparent);
+  mask: linear-gradient(transparent, transparent);
+}
+
+/* Portre: `--sil` yukarıdan aşağı açılış, `--mr` fare merceği; mercekte arkadaki kod görünür */
+.portrait canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.portrait.ready canvas {
+  clip-path: circle(var(--cr, 0px) at var(--cx, 50%) var(--cy, 50%));
+}
+.portrait.live img {
+  --mx: 50%;
+  --my: 50%;
+  --mr: 0px;
+  --sil: 116%;
+  -webkit-mask: radial-gradient(circle at var(--mx) var(--my), transparent calc(var(--mr) * 0.62), #000 var(--mr)),
+    linear-gradient(#000 calc(var(--sil) - 14%), transparent var(--sil));
+  -webkit-mask-composite: source-in;
+  mask: radial-gradient(circle at var(--mx) var(--my), transparent calc(var(--mr) * 0.62), #000 var(--mr)),
+    linear-gradient(#000 calc(var(--sil) - 14%), transparent var(--sil));
+  mask-composite: intersect;
+}
+
+/* İmleç */
+#cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 55;
+  width: 1px;
+  height: 1px;
+  border-radius: 99px;
+  background: var(--mint);
+  pointer-events: none;
+  will-change: transform, width, height;
+}
+
+/* Açılışta yazılan kod ve sayfaya uçan değerler */
+.hero-code {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  translate: 0 -50%;
+  z-index: 3;
+  color: var(--code-muted);
+  font: 400 clamp(0.95rem, 0.6rem + 1vw, 1.45rem) / 1.75 var(--font-mono);
+  white-space: pre;
+  pointer-events: none;
+}
+.hero-code div {
+  width: fit-content;
+}
+.hero-code b {
+  color: var(--mint);
+  font-weight: 400;
+}
+.hero-code em {
+  color: var(--copper);
+  font-style: normal;
+}
+.flying {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 40;
+  transform-origin: 0 0;
+  color: var(--mint);
+  font-family: var(--font-mono);
+  white-space: pre;
+  pointer-events: none;
+}
+@media (max-width: 899px) {
+  .hero-code {
+    top: 104px;
+    translate: none;
+    font-size: 0.86rem;
+  }
+}
+
+/* Bölüm çağrısı */
+h2 {
+  position: relative;
+}
+h2 > span {
+  display: block;
+}
+.call {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  translate: 0 -50%;
+  color: var(--code-muted);
+  font: 400 clamp(1.1rem, 0.8rem + 1.5vw, 2rem) / 1.4 var(--font-mono);
+  letter-spacing: 0;
+  white-space: pre;
+}
+.call b {
+  color: var(--mint);
+  font-weight: 400;
+}
+
+/* Durdurma düğmesi: sol altta; odaktayken alanı ekrandan çıksa da kalır */
+.motion-toggle {
+  position: fixed;
+  left: clamp(14px, 2vw, 28px);
+  bottom: clamp(14px, 2vw, 28px);
+  z-index: 70;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--panel-2);
+}
+.motion-toggle:focus-visible {
+  border-radius: 50%;
+}
+.motion-toggle svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3.4;
+  stroke-linecap: round;
+}
+.motion-toggle svg .fill {
+  fill: currentColor;
+  stroke: none;
+}
+.motion-toggle[data-visible="false"]:not(:focus-visible),
+html[data-menu-open] .motion-toggle {
+  visibility: hidden;
+}
+
+/* "Aşağı kaydır" simgesi */
+.scroll-cue i::after {
+  animation: cue 1.8s var(--ease) infinite;
+}
+html[data-paused] .scroll-cue i::after {
+  animation: none;
+}
+@keyframes cue {
+  0% {
+    transform: none;
+  }
+  60%,
+  100% {
+    transform: translateY(15px);
+    opacity: 0;
+  }
+}
+/* Azaltılmış harekette animasyon yok (site.css'teki genel kural bu dosyadan önce gelir) */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue i::after {
+    animation: none;
+  }
+}
+
+/* Teknoloji parçaları: şişme ve oturma halkası */
+.yuva {
+  transition: translate 0.5s var(--spring), scale 0.5s var(--spring), box-shadow 0.3s;
+}
+.yuva.sis {
+  position: relative;
+  z-index: 1;
+  scale: 1.1;
+  box-shadow: 0 0 0 5px rgba(127, 240, 230, 0.15);
+}
+.yuva.oturdu {
+  animation: oturdu 1s var(--ease);
+}
+@keyframes oturdu {
+  0% {
+    box-shadow: 0 0 0 0 rgba(127, 240, 230, 0.75);
+  }
+  100% {
+    box-shadow: 0 0 0 15px rgba(127, 240, 230, 0);
+  }
+}
+
+/* Proje sahnesinin görsel üstüne çizdiği çizgi */
+.shot .iz {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* Sürüm geçmişi: satır ve noktası çizginin ucu gelince açılır; odaklanan satır her zaman görünür */
+.git[data-live] .history > li {
+  transition: opacity 0.7s, translate 0.8s var(--ease);
+}
+.git[data-live] .history > li:not(.on):not(:focus-within) {
+  opacity: 0;
+  translate: -26px 0;
+}
+.git[data-live] > svg circle {
+  r: 0;
+  transition: r 0.5s var(--spring);
+}
+.git[data-live] > svg circle.on {
+  r: 13px;
+}
+
+/* Gönderilen mesajın paketi */
+.packet {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 58;
+  border-radius: 28px;
+  background: var(--accent);
+  pointer-events: none;
+}
+
+@media print {
+  html[data-motion] :is(main h2 > span, .about-lead, .about-more, .hero [data-value], .hero .actions),
+  html[data-motion] :is(.parts .el, .project h3, .history > li, .code-message, .art .koli, .art .terminal, .art .kaynak > g, .art .merkez, .art .yol, .shot img),
+  .pending {
+    opacity: 1 !important;
+  }
+  .git[data-live] .history > li {
+    translate: none !important;
+    transition: none !important;
+  }
+  .shot img {
+    clip-path: none !important;
+  }
+  .art .yol path {
+    stroke-dashoffset: 0 !important;
+  }
+  .shot .iz,
+  .packet {
+    display: none !important;
+  }
+  .portrait img {
+    -webkit-mask: none !important;
+    mask: none !important;
+  }
+  .portrait canvas,
+  .hero-code,
+  .flying,
+  .call,
+  .motion-toggle,
+  #cursor {
+    display: none !important;
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "name": "Pro4 IoT Platformu",
+  "company": "GNC Proses",
+  "period": "Oca 2021 – Oca 2025",
+  "experience": "gnc-proses-otomasyon",
+  "text": "Sahadaki IoT cihazları Pro4 IoT’ye bağlanıyor, kullanıcı hepsini tek yerden izleyip yönetiyor. Panelde anlık ve geçmiş veriler, widget’lar ve kullanıcının kendi görselleriyle kurduğu HMI ekranları var.",
+  "mine": "Bu platformda backend’den arayüze kadar çalıştım.",
+  "highlights": [
+    "anlık ve geçmiş veriler"
+  ],
+  "tags": [
+    "ASP.NET MVC",
+    "SignalR",
+    "Redis",
+    "OPC UA"
+  ],
+  "scene": "grafik",
+  "image": "projects/pro4-iot-platformu.webp",
+  "detail": {
+    "summary": "Sahadaki IoT cihazları Pro4 IoT’ye bağlanıyor, kullanıcı hepsini tek yerden izleyip yönetiyor. Alarm ve rapor modülleriyle gerektiğinde müdahale edebiliyor.",
+    "route": {
+      "title": "Bir verinin yolu",
+      "cargo": "veri",
+      "stops": [
+        {
+          "name": "Cihazdan okunur",
+          "text": "PLC’lerden ve cihazlardan Siemens S7, Modbus ve OPC protokolleriyle alınır."
+        },
+        {
+          "name": "Saklanır",
+          "text": "SQL Server ve Redis’te tutulur, geçmiş veriyi Windows servisleri işler."
+        },
+        {
+          "name": "Ekrana gelir",
+          "text": "Anlık veri ve bildirimler ekrana SignalR ile gelir."
+        },
+        {
+          "name": "Müdahale edilir",
+          "text": "Kullanıcı alarm ve raporlara bakıp gerektiğinde müdahale eder."
+        }
+      ]
+    },
+    "partsNote": "Web tarafı C#, ASP.NET MVC ve .NET Framework, Windows servisleri .NET 6 üzerine kurulu. Grafikleri Chart.js ve ECharts ile hazırladık.",
+    "versions": [
+      {
+        "parts": [
+          {
+            "name": "İzleme paneli",
+            "kind": "pencere",
+            "tech": "ASP.NET MVC ve SignalR",
+            "text": "Anlık ve geçmiş veriler, kullanıcının düzenlediği widget’lar"
+          },
+          {
+            "name": "HMI ekranları",
+            "kind": "pencere",
+            "tech": "JavaScript ve jQuery",
+            "text": "Kullanıcı kendi görselleriyle kurar"
+          },
+          {
+            "name": "Alarm ve rapor",
+            "kind": "api",
+            "tech": "C# ve .NET",
+            "text": "Kullanıcının gerektiğinde müdahale etmesini sağlar"
+          },
+          {
+            "name": "Cihaz haberleşmesi",
+            "kind": "servis",
+            "tech": "Siemens S7, Modbus, OPC DA/UA",
+            "text": "PLC’lerden ve cihazlardan veri alır"
+          },
+          {
+            "name": "Geçmiş veri",
+            "kind": "servis",
+            "tech": "Windows servisleri",
+            "text": "Toplanan veriyi işler"
+          },
+          {
+            "name": "VR ve AR ekranları",
+            "kind": "terminal",
+            "tech": "A-Frame ve Three.js",
+            "text": "Sanal ve artırılmış gerçeklik ekranları"
+          }
+        ]
+      }
+    ],
+    "storage": "SQL Server ve Redis",
+    "share": "GNC Proses’te bu platformu geliştiren ekipteydim. Backend’den arayüze kadar çalıştım.",
+    "tags": [
+      "C#",
+      "ASP.NET MVC",
+      "Web API",
+      "SignalR",
+      "JavaScript",
+      "jQuery",
+      "DevExpress",
+      "Entity Framework",
+      "Dapper",
+      "SQL Server",
+      "Redis",
+      "Siemens S7",
+      "Modbus",
+      "OPC UA",
+      "Chart.js",
+      "ECharts",
+      "Three.js",
+      "A-Frame"
+    ]
+  },
+  "order": 2
+}

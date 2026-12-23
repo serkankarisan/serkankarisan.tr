@@ -1,0 +1,202 @@
+[
+  {
+    "name": "Dil ve platform",
+    "kind": "cip",
+    "order": 0,
+    "items": [
+      {
+        "name": "C#",
+        "icon": "tech/csharp-original.svg"
+      },
+      {
+        "name": ".NET",
+        "icon": "tech/dot-net-core.svg",
+        "aliases": [
+          ".NET 8"
+        ]
+      },
+      {
+        "name": ".NET Framework",
+        "icon": "tech/dot-net-icon.svg"
+      },
+      {
+        "name": "JavaScript",
+        "icon": "tech/javascript-original.svg"
+      },
+      {
+        "name": "Node JS",
+        "icon": "tech/nodejs-icon.svg"
+      }
+    ]
+  },
+  {
+    "name": "Masaüstü ve mobil",
+    "kind": "pencere",
+    "order": 1,
+    "items": [
+      {
+        "name": "Windows Forms"
+      },
+      {
+        "name": "DevExpress",
+        "icon": "tech/devexpress-icon.svg"
+      },
+      {
+        "name": ".NET MAUI"
+      },
+      {
+        "name": "Xamarin"
+      }
+    ]
+  },
+  {
+    "name": "Web",
+    "kind": "sekme",
+    "order": 2,
+    "items": [
+      {
+        "name": "ASP.NET MVC"
+      },
+      {
+        "name": "Web API"
+      },
+      {
+        "name": "SignalR"
+      },
+      {
+        "name": "jQuery"
+      },
+      {
+        "name": "React JS",
+        "icon": "tech/react-original-wordmark.svg"
+      },
+      {
+        "name": "Bootstrap",
+        "icon": "tech/bootstrap_logo.svg"
+      },
+      {
+        "name": "HTML 5",
+        "icon": "tech/html5-original-wordmark.svg"
+      },
+      {
+        "name": "CSS 3",
+        "icon": "tech/css3-original-wordmark.svg"
+      }
+    ]
+  },
+  {
+    "name": "Veri",
+    "kind": "disk",
+    "order": 3,
+    "items": [
+      {
+        "name": "SQL Server",
+        "icon": "tech/microsoft-sql-server-icon.svg"
+      },
+      {
+        "name": "EF Core",
+        "aliases": [
+          "Entity Framework"
+        ]
+      },
+      {
+        "name": "Dapper"
+      },
+      {
+        "name": "Redis",
+        "icon": "tech/redis-original-wordmark.svg"
+      }
+    ]
+  },
+  {
+    "name": "Depo ve ERP",
+    "kind": "kutu",
+    "order": 4,
+    "items": [
+      {
+        "name": "WMS"
+      },
+      {
+        "name": "SAP"
+      },
+      {
+        "name": "Nebim"
+      },
+      {
+        "name": "RFID"
+      }
+    ]
+  },
+  {
+    "name": "Endüstri",
+    "kind": "klemens",
+    "order": 5,
+    "items": [
+      {
+        "name": "SCADA"
+      },
+      {
+        "name": "OPC UA",
+        "aliases": [
+          "OPC DA"
+        ]
+      },
+      {
+        "name": "Modbus"
+      },
+      {
+        "name": "Siemens S7"
+      },
+      {
+        "name": "Arduino",
+        "icon": "tech/arduino.svg"
+      }
+    ]
+  },
+  {
+    "name": "Grafik ve 3B",
+    "kind": "grafik",
+    "order": 6,
+    "items": [
+      {
+        "name": "Chart.js",
+        "icon": "tech/chartjs-logo.svg"
+      },
+      {
+        "name": "ECharts",
+        "icon": "tech/apache-echarts-icon.svg"
+      },
+      {
+        "name": "CanvasJS",
+        "icon": "tech/canvasjs-icon.webp"
+      },
+      {
+        "name": "Three.js",
+        "icon": "tech/threejs.svg"
+      },
+      {
+        "name": "A-Frame",
+        "icon": "tech/aframe.svg"
+      }
+    ]
+  },
+  {
+    "name": "Araçlar",
+    "kind": "tus",
+    "order": 7,
+    "items": [
+      {
+        "name": "Git",
+        "icon": "tech/git-scm-icon.svg"
+      },
+      {
+        "name": "Docker",
+        "icon": "tech/docker.svg"
+      },
+      {
+        "name": "Postman",
+        "icon": "tech/getpostman-icon.svg"
+      }
+    ]
+  }
+]

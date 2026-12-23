@@ -1,0 +1,174 @@
+{
+  "meta": {
+    "title": "Serkan Karışan | Full-Stack Yazılım Geliştirici (.NET, WMS, ERP)",
+    "description": "C# ve .NET ile depo yönetim sistemi (WMS), pazaryeri ve ERP entegrasyonları, endüstriyel IoT ve SCADA yazılımları geliştiriyorum. Projelerim ve deneyimim.",
+    "author": "Serkan Karışan",
+    "siteUrl": "https://serkankarisan.tr",
+    "locale": "tr_TR",
+    "ogImage": "/og-image.png",
+    "themeColor": "#0c1418"
+  },
+  "hero": {
+    "lines": [
+      "Merhaba,",
+      "ben Serkan"
+    ],
+    "role": "Full-Stack Yazılım Geliştiriciyim",
+    "intro": "2021’den beri C# ve .NET ile yazılım geliştiriyorum.",
+    "photo": "profile.webp",
+    "code": {
+      "name": "Serkan",
+      "role": "Full-Stack",
+      "start": "2021",
+      "call": "Merhaba"
+    }
+  },
+  "about": {
+    "paragraphs": [
+      "Elektrik ve Elektronik Mühendisliği mezunuyum, 2021’den beri C# ve .NET ile yazılım geliştiriyorum. Ocak 2025’te IONTEGRA’ya geçtim. Burada perakende ve e-ticaret firmalarının kullandığı depo yönetim sistemi (WMS) ve pazaryeri uygulaması üzerinde ekipçe çalışıyoruz. Eski ve yeni sürümde masaüstü, el terminali ve API geliştirmesinde, ERP entegrasyonlarında görev alıyorum.",
+      "Önceki dört yılım GNC Proses’te geçti. Endüstriyel IoT ve SCADA projelerinde PLC’lerden ve cihazlardan gelen veriyi izleme, alarm ve rapor ekranlarına getiren web uygulamaları geliştirdik."
+    ],
+    "highlights": [
+      "depo yönetim sistemi (WMS)",
+      "masaüstü, el terminali ve API geliştirmesinde",
+      "ERP entegrasyonlarında",
+      "Endüstriyel IoT ve SCADA"
+    ],
+    "areas": [
+      {
+        "name": "Masaüstü",
+        "text": "Windows Forms ve DevExpress"
+      },
+      {
+        "name": "El terminali",
+        "text": ".NET MAUI ve Xamarin"
+      },
+      {
+        "name": "API ve veri",
+        "text": "ASP.NET Web API, Entity Framework Core ve SQL Server"
+      },
+      {
+        "name": "Entegrasyon",
+        "text": "Nebim, SAP, pazaryeri ve kargo"
+      }
+    ],
+    "scene": {
+      "label": "Aynı stok bilgisinin masaüstünde, el terminalinde, API’de ve entegrasyonlarda görünüşü (örnek)",
+      "title": "Örnek stok kartı",
+      "action": "Kaydet",
+      "fields": [
+        {
+          "key": "barkod",
+          "value": "8690000000017"
+        },
+        {
+          "label": "Raf",
+          "key": "raf",
+          "value": "A-12"
+        },
+        {
+          "label": "Adet",
+          "key": "adet",
+          "value": "24"
+        }
+      ],
+      "systems": [
+        "Nebim",
+        "SAP",
+        "Pazaryeri",
+        "Kargo"
+      ]
+    }
+  },
+  "nav": [
+    {
+      "id": "about",
+      "title": "Hakkımda",
+      "hint": "Kimim, ne yapıyorum"
+    },
+    {
+      "id": "tech",
+      "title": "Teknolojiler",
+      "hint": "{technologies} teknoloji"
+    },
+    {
+      "id": "projects",
+      "title": "Projelerim",
+      "hint": "{projects} proje, detaylarıyla"
+    },
+    {
+      "id": "experiences",
+      "title": "Deneyimlerim",
+      "hint": "{companies}"
+    },
+    {
+      "id": "contact",
+      "title": "İletişim",
+      "hint": "Mesaj yaz ya da adresimi al"
+    }
+  ],
+  "contact": {
+    "email": "karisanserkan@gmail.com",
+    "links": [
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/serkankarisan"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/serkankarisan"
+      }
+    ],
+    "subjectLabel": "Başlık",
+    "subjectPlaceholder": "Başlık nedir?",
+    "messageLabel": "Mesaj",
+    "messagePlaceholder": "Mesajınız nedir?"
+  },
+  "cv": {
+    "label": "Öz geçmişim",
+    "file": "/serkan-karisan-cv.pdf"
+  },
+  "ui": {
+    "skipToContent": "İçeriğe geç",
+    "home": "Giriş",
+    "mainNav": "Ana menü",
+    "menuOpen": "Menüyü aç",
+    "menuClose": "Menüyü kapat",
+    "close": "Kapat",
+    "sections": "Bölümler",
+    "listJoin": " ve ",
+    "scrollDown": "Aşağı kaydır",
+    "backToTop": "Yukarı çık",
+    "newTab": "yeni sekmede açılır",
+    "projectsLink": "Projelerim",
+    "technologiesUsed": "Kullanılan teknolojiler",
+    "imageAlt": "{name} ekranları",
+    "imageDialog": "Proje görseli",
+    "enlargeImage": "Görseli büyüt",
+    "viewDetails": "Detayları gör",
+    "backToProjects": "Projelere dön",
+    "partsTitle": "Hangi parçalardan oluşuyor",
+    "version": "Sürüm",
+    "myShare": "Benim payım",
+    "sceneDepo": "Koliler okutuldukça rafa yerleşiyor",
+    "scenePazaryeri": "Pazaryerlerinden gelen siparişler ERP’ye ve depoya akıyor",
+    "formRequired": "Başlık ve mesaj zorunlu.",
+    "sendGmail": "Gmail",
+    "sendOutlook": "Outlook",
+    "sendMail": "Mail",
+    "mailOpening": "açılıyor",
+    "copyEmail": "Adresi kopyala",
+    "copied": "Kopyalandı",
+    "copyFailed": "Kopyalanamadı, adresi seçip kopyalayın",
+    "watchTour": "Sunumu izle",
+    "tour": "Sunum",
+    "tourPrevious": "Önceki durak",
+    "tourNext": "Sonraki durak",
+    "tourPause": "Sunumu durdur",
+    "tourResume": "Devam et",
+    "tourSound": "Ses",
+    "tourClose": "Sunumu kapat",
+    "motionStop": "Hareketi durdur",
+    "motionStart": "Hareketi başlat"
+  }
+}

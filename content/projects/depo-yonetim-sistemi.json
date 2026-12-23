@@ -1,0 +1,146 @@
+{
+  "name": "Depo Yönetim Sistemi",
+  "company": "IONTEGRA",
+  "period": "Oca 2025 – Devam ediyor",
+  "experience": "iontegra-yazilim",
+  "text": "Perakende ve e-ticaret firmaları depolarını ve siparişlerini bu sistemle yönetiyor. Depo çalışanları rafa yerleştirme, toplama, taşıma ve sayımı el terminalinde barkodla yapıyor.",
+  "mine": "Eski ve yeni sürümü ekip olarak geliştiriyoruz. Masaüstü ve el terminali ekranlarının yanında API ve SQL Server tarafında da çalışıyorum.",
+  "highlights": [
+    "rafa yerleştirme, toplama, taşıma ve sayımı"
+  ],
+  "tags": [
+    ".NET 8",
+    ".NET MAUI",
+    "DevExpress",
+    "SQL Server"
+  ],
+  "scene": "depo",
+  "detail": {
+    "summary": "Perakende ve e-ticaret firmaları depolarını ve siparişlerini bu sistemle yönetiyor. Ürün ve siparişler ERP’den geliyor, sistem pazaryerleri ve kargo firmalarıyla bağlantılı çalışıyor.",
+    "route": {
+      "title": "Bir ürünün depodaki yolu",
+      "cargo": "koli",
+      "stops": [
+        {
+          "name": "Rafa yerleşir",
+          "text": "Depo çalışanı ürünü el terminaliyle okutur, sistem hangi rafta olduğunu bilir."
+        },
+        {
+          "name": "Siparişi gelir",
+          "text": "Sipariş ERP’den ya da pazaryerinden sisteme aktarılır."
+        },
+        {
+          "name": "Toplanır",
+          "text": "Siparişteki ürünler raftan barkod okutularak toplanır."
+        },
+        {
+          "name": "Kargoya hazırlanır",
+          "text": "Ürünler kolilenir. Koliler RFID ile de kontrol edilebilir."
+        }
+      ]
+    },
+    "partsNote": "Müşteriler ürünün iki sürümünü de kullanıyor. Yeni sürüm .NET 8 ve Entity Framework Core ile, birbirinden ayrı uygulamalar olarak çalışıyor.",
+    "versions": [
+      {
+        "name": "Yeni sürüm",
+        "parts": [
+          {
+            "name": "Masaüstü",
+            "kind": "pencere",
+            "tech": "Windows Forms ve DevExpress",
+            "text": "Toplama, sayım ve rapor ekranları"
+          },
+          {
+            "name": "El terminali",
+            "kind": "terminal",
+            "tech": ".NET MAUI",
+            "text": "Rafa yerleştirme, toplama, taşıma ve sayım"
+          },
+          {
+            "name": "Mobil API",
+            "kind": "api",
+            "tech": ".NET 8",
+            "text": "El terminali sisteme bununla bağlanır"
+          },
+          {
+            "name": "Web API",
+            "kind": "api",
+            "tech": ".NET 8",
+            "text": "ERP ve dış sistemler bunu çağırır"
+          },
+          {
+            "name": "Entegrasyon servisi",
+            "kind": "servis",
+            "tech": ".NET 8",
+            "text": "ERP’den ürün ve sipariş, pazaryerlerinden sipariş aktarır"
+          },
+          {
+            "name": "Zamanlanmış işler",
+            "kind": "servis",
+            "tech": "Windows servisi",
+            "text": "Belirlenen saatlerde kendiliğinden çalışır"
+          }
+        ]
+      },
+      {
+        "name": "Eski sürüm",
+        "parts": [
+          {
+            "name": "Masaüstü",
+            "kind": "pencere",
+            "tech": ".NET Framework",
+            "text": "Depo yönetim ekranları"
+          },
+          {
+            "name": "Web tarafı",
+            "kind": "pencere",
+            "tech": ".NET Framework",
+            "text": "Tarayıcıdan açılan ekranlar"
+          },
+          {
+            "name": "El terminali",
+            "kind": "terminal",
+            "tech": "Xamarin",
+            "text": "Rafa yerleştirme, toplama, taşıma ve sayım"
+          },
+          {
+            "name": "Mağaza siparişi",
+            "kind": "terminal",
+            "tech": "Xamarin",
+            "text": "Mağazaların sipariş uygulaması"
+          },
+          {
+            "name": "API",
+            "kind": "api",
+            "tech": ".NET Framework",
+            "text": "Uygulamalar arası veri alışverişi"
+          },
+          {
+            "name": "Windows servisi",
+            "kind": "servis",
+            "tech": ".NET Framework",
+            "text": "Arka planda çalışan işler"
+          }
+        ]
+      }
+    ],
+    "storage": "SQL Server",
+    "share": "İki sürümü de ekip olarak geliştiriyoruz. Masaüstü ve el terminali ekranlarının yanında API ve SQL Server tarafında da çalışıyorum. Nebim, SAP, pazaryeri ve kargo entegrasyonlarına, RFID ile koli kontrolüne ve yeni sürüme geçişe katkı veriyorum.",
+    "tags": [
+      "C#",
+      ".NET 8",
+      "EF Core",
+      "Windows Forms",
+      "DevExpress",
+      ".NET MAUI",
+      "Xamarin",
+      "ASP.NET MVC",
+      "Web API",
+      "SQL Server",
+      "SAP",
+      "Nebim",
+      "RFID"
+    ]
+  },
+  "order": 0
+}

@@ -1,0 +1,495 @@
+/* Proje detayı.
+   Ana sayfa parçasında durur: kapanış hareketi sürerken yolun kendi stili kaldırılmış olurdu. */
+
+/* Karttaki bağlantı */
+.detail-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  margin-top: 22px;
+  font-weight: 600;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 7px;
+}
+.detail-link svg {
+  width: 20px;
+  height: 20px;
+  color: var(--accent);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: translate 0.4s var(--ease);
+}
+.detail-link:hover svg {
+  translate: 6px 0;
+}
+/* Detay beklenirken (yavaş ağ): ok bir süre gidip gelir (5 sn'yi aşmaz), bağlantı soluk kalır */
+.detail-link[aria-busy="true"] {
+  cursor: progress;
+  opacity: 0.65;
+}
+.detail-link[aria-busy="true"] svg {
+  animation: detail-wait 0.5s 0.2s 8 alternate ease-in-out;
+}
+@keyframes detail-wait {
+  to {
+    transform: translateX(8px);
+  }
+}
+/* Telefonda ortada durur: sol alttaki durdurma düğmesiyle sağ alttaki yukarı çık'ın arasında kalır */
+@media (max-width: 899px) {
+  .detail-link {
+    display: flex;
+    width: fit-content;
+    margin-inline: auto;
+  }
+}
+
+/* Ana sayfanın üstünde açılan hali */
+.detail-overlay {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  background: none;
+  color: var(--fg);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+.detail-overlay::backdrop {
+  background: none;
+}
+.detail-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--bg);
+}
+.flying-art {
+  z-index: 4;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+.flying-art > * {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  overflow: visible;
+}
+.detail :is(h2, button, a) {
+  scroll-margin-top: 90px;
+}
+
+/* Üst çubuk: kaydırınca zemini gelir, proje adı görünür */
+.detail-top {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  height: 72px;
+  margin-bottom: -72px;
+  transition: background 0.35s;
+}
+.detail-top .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  height: 100%;
+}
+.detail.scrolled .detail-top {
+  background: var(--nav-bg);
+}
+.detail-top p {
+  font-weight: 500;
+  opacity: 0;
+  transition: opacity 0.35s;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.detail.scrolled .detail-top p {
+  opacity: 1;
+}
+.detail-back {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 22px 0 16px;
+  border-radius: 99px;
+  background: var(--soft-ink);
+  color: #06201f;
+  font-weight: 600;
+  text-decoration: none;
+}
+.detail-back svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Baş: metin ve görsel */
+.detail-head {
+  background: var(--panel);
+  border-radius: 0 0 clamp(36px, 5vw, 76px) clamp(36px, 5vw, 76px);
+  padding: 104px 0 clamp(44px, 6vw, 84px);
+}
+.detail-head .wrap {
+  display: grid;
+  gap: 30px 5vw;
+  align-items: center;
+}
+.detail-head .wrap > * {
+  min-width: 0;
+}
+.detail h1 {
+  font-size: clamp(2.5rem, 1.3rem + 4.4vw, 5.6rem);
+}
+.detail-meta {
+  color: var(--mint);
+  font-weight: 500;
+  margin: 16px 0 20px;
+}
+.detail-summary {
+  font-size: clamp(1.08rem, 1rem + 0.4vw, 1.3rem);
+  max-width: 34em;
+}
+.detail-art > * {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 620px;
+  margin: auto;
+  overflow: visible;
+}
+.detail-enlarge {
+  display: flex;
+  width: fit-content;
+  min-height: 46px;
+  margin: 18px auto 0;
+  padding: 0 22px;
+}
+
+/* Bölümler: girince belirir */
+.detail-section {
+  padding: clamp(64px, 10vh, 120px) 0 0;
+}
+.detail-section:last-of-type {
+  padding-bottom: clamp(70px, 12vh, 130px);
+}
+.detail-section h2 {
+  font-size: clamp(1.9rem, 1.2rem + 2.3vw, 3.4rem);
+}
+.detail-section > .wrap > p {
+  margin-top: 16px;
+  max-width: 38em;
+  font-size: 1.1rem;
+}
+.detail-section > .wrap {
+  transition: opacity 0.7s, translate 0.9s var(--ease);
+}
+.detail-section[data-waiting] > .wrap:not(:focus-within) {
+  opacity: 0;
+  translate: 0 34px;
+}
+
+/* Projenin yolu: taşınan parça kaydırdıkça banttan durağa gider. `data-live` yokken (JS kapalı) bitmiş halidir */
+.route {
+  position: relative;
+  margin-top: 44px;
+}
+.route ol {
+  display: grid;
+  gap: 34px;
+}
+.route li {
+  position: relative;
+  padding-left: 78px;
+  min-height: 86px;
+}
+.route li::before {
+  content: "";
+  position: absolute;
+  left: 15px;
+  top: 9px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #2b6970;
+  transition: background 0.4s, box-shadow 0.6s;
+}
+.route:not([data-live]) li::before,
+.route li.passed::before {
+  background: var(--mint);
+  box-shadow: 0 0 0 7px rgba(127, 240, 230, 0.14);
+}
+.route b {
+  display: block;
+  font-size: 1.32rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--muted);
+  transition: color 0.4s;
+}
+.route:not([data-live]) b,
+.route .passed b {
+  color: var(--fg);
+}
+.route li p {
+  margin-top: 6px;
+  color: var(--muted);
+  max-width: 26em;
+}
+.belt {
+  position: absolute;
+  left: 21px;
+  top: 17px;
+  width: 4px;
+  border-radius: 9px;
+  background: #1f4048;
+}
+.route:not([data-live]) .belt {
+  bottom: 70px;
+}
+.belt i {
+  position: absolute;
+  inset: 0;
+  border-radius: 9px;
+  background: var(--accent);
+  transform-origin: 0 0;
+  transition: transform 0.45s cubic-bezier(0.25, 0.7, 0.3, 1);
+}
+.cargo {
+  position: absolute;
+  left: 0;
+  top: -6px;
+  width: 46px;
+  height: 46px;
+  z-index: 1;
+  transition: transform 0.45s cubic-bezier(0.25, 0.7, 0.3, 1);
+}
+.cargo svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.route[data-live] .cargo .tag {
+  opacity: 0;
+  transition: opacity 0.4s 0.2s;
+}
+.route[data-live] .cargo.ready .tag {
+  opacity: 1;
+}
+
+/* Parçalar: sürüm değişince ortak parçalar yerinde kalır, ötekiler değişir */
+.versions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 30px;
+  padding: 5px;
+  border-radius: 99px;
+  background: var(--panel);
+}
+.versions button {
+  min-height: 46px;
+  padding: 0 22px;
+  border-radius: 99px;
+  font-weight: 600;
+  color: var(--muted);
+  transition: background 0.4s, color 0.4s;
+}
+.versions button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.detail-section h3 {
+  margin-top: 30px;
+  font-size: 1.32rem;
+}
+.pieces {
+  display: grid;
+  gap: 14px;
+  margin-top: 26px;
+}
+.piece {
+  position: relative;
+  min-width: 0;
+  padding: 24px 24px 22px;
+  border-radius: 26px;
+  background: var(--panel-2);
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.piece b {
+  display: block;
+  font-size: 1.24rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.piece span {
+  display: block;
+  color: var(--mint);
+  font-weight: 500;
+  margin-top: 2px;
+}
+.piece p {
+  color: var(--muted);
+  margin-top: 10px;
+}
+.piece-pencere {
+  padding-top: 38px;
+}
+.piece-pencere::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 16px;
+  background: #2b6970;
+}
+.piece-terminal {
+  border-radius: 40px;
+  padding-inline: 32px;
+}
+.piece-terminal::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 9px;
+  width: 46px;
+  height: 5px;
+  margin-left: -23px;
+  border-radius: 9px;
+  background: #2b6970;
+}
+.piece-api::after {
+  content: "";
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  bottom: 0;
+  height: 5px;
+  border-radius: 9px 9px 0 0;
+  background: var(--accent);
+}
+.piece-servis {
+  padding-right: 50px;
+}
+.piece-servis::before {
+  content: "";
+  position: absolute;
+  right: 20px;
+  top: 28px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: linear-gradient(45deg, var(--copper) 42%, #6b4524 42% 58%, var(--copper) 58%);
+}
+.storage {
+  position: relative;
+  margin-top: 14px;
+  padding: 46px 28px 24px;
+  border-radius: 50% / 34px;
+  background: #14414a;
+  text-align: center;
+}
+.storage::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 34px;
+  border-radius: 50%;
+  background: #2b7a80;
+}
+.storage b {
+  font-size: 1.24rem;
+  font-weight: 500;
+}
+.detail-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 12px;
+  margin-top: 32px;
+}
+.detail-tags .el {
+  min-height: 48px;
+  padding-inline: 15px;
+  font-size: 0.95rem;
+}
+.detail-tags .el img {
+  width: 22px;
+  height: 22px;
+}
+.detail-tags .t-klemens {
+  padding-inline: 36px;
+}
+.detail-tags .t-disk {
+  min-height: 62px;
+}
+.detail-tags .t-pencere {
+  min-height: 56px;
+}
+.detail-done {
+  margin-top: 48px;
+}
+
+@media (min-width: 640px) {
+  .pieces {
+    grid-template-columns: repeat(min(2, var(--n)), 1fr);
+  }
+}
+@media (min-width: 900px) {
+  .detail-head .wrap {
+    grid-template-columns: 1.05fr 0.95fr;
+  }
+  .pieces {
+    grid-template-columns: repeat(var(--n), 1fr);
+    gap: 18px;
+  }
+  .route {
+    margin-top: 64px;
+  }
+  .route ol {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0 34px;
+  }
+  .route li {
+    padding: 72px 0 0;
+  }
+  .belt {
+    left: 23px;
+    top: 15px;
+    width: auto;
+    height: 4px;
+  }
+  /* Betiksiz bitmiş hal: bant son durağa kadar, taşınan orada */
+  .route:not([data-live]) .belt {
+    bottom: auto;
+    width: calc((100% + 34px) * 0.75);
+  }
+  .route:not([data-live]) .cargo {
+    left: calc((100% + 34px) * 0.75);
+  }
+}
+
+@media print {
+  .detail-section > .wrap {
+    opacity: 1 !important;
+    translate: none !important;
+  }
+  .detail-enlarge {
+    display: none !important;
+  }
+}

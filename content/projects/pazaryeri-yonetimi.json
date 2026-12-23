@@ -1,0 +1,82 @@
+{
+  "name": "Pazaryeri Yönetimi",
+  "company": "IONTEGRA",
+  "period": "Oca 2025 – Devam ediyor",
+  "experience": "iontegra-yazilim",
+  "text": "Pazaryerlerinden gelen siparişleri depoya ve ERP’ye aktarıyor, stok ve fiyatı pazaryerlerine gönderiyor.",
+  "mine": "Pazaryerleri API’lerini değiştirdikçe uygulamayı bu değişikliklere uyarlıyoruz, bu işlerde ve bakımda görev alıyorum.",
+  "highlights": [
+    "stok ve fiyatı pazaryerlerine gönderiyor"
+  ],
+  "tags": [
+    "C#",
+    "Windows Forms",
+    "SQL Server"
+  ],
+  "scene": "pazaryeri",
+  "detail": {
+    "summary": "Bu uygulama pazaryerlerinden gelen siparişleri depoya ve ERP’ye aktarıyor, stok ve fiyatı pazaryerlerine gönderiyor.",
+    "route": {
+      "title": "Bir siparişin yolu",
+      "cargo": "siparis",
+      "stops": [
+        {
+          "name": "Pazaryerinden gelir",
+          "text": "Müşterinin verdiği sipariş pazaryerinden alınır."
+        },
+        {
+          "name": "Depoya düşer",
+          "text": "Sipariş depo yönetim sistemine aktarılır."
+        },
+        {
+          "name": "ERP’ye işlenir",
+          "text": "Aynı sipariş ERP’ye de aktarılır."
+        },
+        {
+          "name": "Stok ve fiyat döner",
+          "text": "Stok ve fiyat pazaryerlerine gönderilir."
+        }
+      ]
+    },
+    "partsNote": "Eski sürüm ayrı bir uygulama olarak çalışıyor. Yeni sürümde pazaryeri bağlantısını depo yönetim sisteminin entegrasyon servisi kuruyor.",
+    "versions": [
+      {
+        "name": "Yeni sürüm",
+        "parts": [
+          {
+            "name": "Entegrasyon servisi",
+            "kind": "servis",
+            "tech": ".NET 8",
+            "text": "Depo yönetim sisteminin parçası, pazaryeri bağlantısını kurar"
+          }
+        ]
+      },
+      {
+        "name": "Eski sürüm",
+        "parts": [
+          {
+            "name": "Masaüstü",
+            "kind": "pencere",
+            "tech": "Windows Forms",
+            "text": "Kullanıcının çalıştığı ekranlar"
+          },
+          {
+            "name": "Windows servisi",
+            "kind": "servis",
+            "tech": "C#",
+            "text": "Arka planda çalışan işler"
+          }
+        ]
+      }
+    ],
+    "storage": "SQL Server",
+    "share": "Pazaryerleri API’lerini değiştirdikçe uygulamayı ekip olarak bu değişikliklere uyarlıyoruz. Bu işlerde ve bakımda görev alıyorum.",
+    "tags": [
+      "C#",
+      "Windows Forms",
+      ".NET 8",
+      "SQL Server"
+    ]
+  },
+  "order": 1
+}
